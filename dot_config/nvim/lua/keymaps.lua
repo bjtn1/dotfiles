@@ -192,6 +192,8 @@ wk.add({
     { "<leader>wm", "<cmd>MaximizerToggle<cr>", desc = "Maximize window" },
     { "<leader>wv", "<C-w>v", desc = "Split vertically" },
 
+    { "`", "<cmd>Telescope marks<cr>", desc = "Marks (Telescope, with preview)" },
+
     { "H", "<cmd>BufferLineCyclePrev<cr>", desc = "Cycle to prev tab" },
 
     { "J", "<Cmd>m .+1<CR>==", desc = "Move line at cursor down" },
