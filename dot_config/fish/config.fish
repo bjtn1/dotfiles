@@ -16,17 +16,13 @@ if test -e ~/.cache/wal/sequences && test "$TERM_PROGRAM" != iTerm.app
 end
 
 function v --description 'Open nvim with files selected by fzf'
-  # fzf runs --preview via $SHELL (not fish), so it won't see the `bat`
-  # fish function/fallback -- resolve the real binary name up front.
-  set -l batcmd bat
-  if not command -q bat; and command -q batcat
-    set batcmd batcat
-  end
-  set files (fzf --preview "$batcmd --color=always --style=header,grid --line-range :400 {}")
+  set files (fzf --preview 'bat --color=always --style=header,grid --line-range :400 {}')
   if test -n "$files"
     nvim $files
   end
 end
+
+set -gx LESS "--mouse --wheel-lines=3"
 
 if status is-interactive
   # Commands to run in interactive sessions can go here
@@ -36,13 +32,10 @@ end
 set -U fish_greeting
 set -gx EDITOR nvim
 
-# restic backups password
-set -x RESTIC_PASSWORD_FILE ~/.restic-password
-
 # remap caps lock to escape
 # does not work on Xwayland
-# only meaningful with an actual X session running (skips on headless boxes)
-if test (uname) = Linux; and set -q DISPLAY; and command -q setxkbmap
+switch (uname)
+case Linux:
   setxkbmap -option "caps:escape"
 end
 
@@ -155,3 +148,5 @@ alias cd="z"
 zoxide init fish | source
 
 set -g fish_key_bindings fish_default_key_bindings
+
+eval (/opt/homebrew/bin/brew shellenv fish)

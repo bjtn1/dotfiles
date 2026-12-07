@@ -114,7 +114,6 @@ hyprshot
 inetutils
 inotify-tools
 iwd
-jdk-openjdk
 jfsutils
 jq
 kate
@@ -142,7 +141,6 @@ linux-cachyos-lts-headers
 linux-firmware
 logrotate
 lsb-release
-lsp-plugins-lv2
 lsscsi
 luarocks
 lvm2
